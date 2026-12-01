@@ -1,6 +1,6 @@
 {
   "name": "@kne-components/components-core",
-  "version": "0.7.12",
+  "version": "0.7.13",
   "files": [
     "build"
   ],
@@ -8,9 +8,10 @@
     "lint-staged": "lint-staged",
     "create": "modules-dev-create",
     "start": "cross-env PORT=3001 COMPONENTS_NAME=components-core MODULES_DEV_PUBLIC_URL=/ craco start",
-    "build": "cross-env COMPONENTS_NAME=components-core MODULES_DEV_PUBLIC_URL=/components-core  craco build",
+    "build": "cross-env COMPONENTS_NAME=components-core MODULES_DEV_PUBLIC_URL=/components-core REMOTE_ONLY=true craco build",
     "test": "craco test --coverage",
-    "build:docs": "modules-dev-build-docs"
+    "build:docs": "cross-env COMPONENTS_NAME=components-core MODULES_DEV_PUBLIC_URL=/components-core craco build",
+    "build:md": "modules-dev-build-docs"
   },
   "jest": {
     "moduleNameMapper": {
@@ -99,7 +100,7 @@
   "devDependencies": {
     "@kne/craco": "^7.1.4",
     "@kne/md-doc": "^0.1.27",
-    "@kne/modules-dev": "^2.4.21",
+    "@kne/modules-dev": "^2.5.0",
     "@kne/react-error-boundary": "^0.1.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^5.17.0",
