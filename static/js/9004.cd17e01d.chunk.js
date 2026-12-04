@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunk_components_core_0_7_14)?globalThis.webpackChunk_components_core_0_7_14:globalThis.webpackChunk_components_core_0_7_14=[]).push([[9004],{69004(o,e,a){a.r(e),a.d(e,{FontLoader:()=>n.FontLoader,default:()=>n.default});var n=a(37988),_={};for(const r in n)["default","FontLoader"].indexOf(r)<0&&(_[r]=()=>n[r]);a.d(e,_)}}]);
