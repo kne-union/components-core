@@ -1,0 +1,2 @@
+"use strict";(Array.isArray(globalThis.webpackChunk_components_core_0_7_16)?globalThis.webpackChunk_components_core_0_7_16:globalThis.webpackChunk_components_core_0_7_16=[]).push([[6279],{66279(e,o,_){_.r(o);var c=_(24350),a={};for(const n in c)"default"!==n&&(a[n]=()=>c[n]);_.d(o,a),c.default.Fetch=c.FlexBoxFetch;const t=c.default;_.d(o,["default",0,t])}}]);
+//# sourceMappingURL=6279.b8ca9ddc.chunk.js.map

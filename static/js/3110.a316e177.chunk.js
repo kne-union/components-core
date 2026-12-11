@@ -1,1 +1,0 @@
-"use strict";(Array.isArray(globalThis.webpackChunk_components_core_0_7_15)?globalThis.webpackChunk_components_core_0_7_15:globalThis.webpackChunk_components_core_0_7_15=[]).push([[3110],{93110(_,o,e){e.r(o),e.d(o,{default:()=>s.Descriptions});e(94721);var s=e(42443)},94721(){}}]);
