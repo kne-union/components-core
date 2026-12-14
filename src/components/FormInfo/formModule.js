@@ -40,7 +40,22 @@ import Text from "./fields/Text";
 import ErrorTip from "./ErrorTip";
 import withLocale from './withLocale';
 
+const copyComponentStatics = (source, target, exclude = ["$$typeof", "render", "field"]) => {
+    if (source == null || target == null) {
+        return target;
+    }
+    Object.keys(source)
+        .filter((key) => exclude.indexOf(key) === -1)
+        .forEach((key) => {
+            target[key] = source[key];
+        });
+    return target;
+};
+
 const withInputDefaultPlaceholder = (WrappedComponent) => {
+    if (WrappedComponent == null) {
+        return WrappedComponent;
+    }
     const TargetComponent = withLocale(forwardRef(({placeholder, label, ...props}, ref) => {
         const {formatMessage} = useIntl();
 
@@ -51,13 +66,7 @@ const withInputDefaultPlaceholder = (WrappedComponent) => {
             placeholder={placeholder || formatMessage({id: 'defaultInputPlaceholder'}, {label})}
         />;
     }));
-    Object.keys(WrappedComponent)
-        .filter((key) => {
-            return ["$$typeof", "render", "field"].indexOf(key) === -1;
-        })
-        .forEach((key) => {
-            TargetComponent[key] = WrappedComponent[key];
-        });
+    copyComponentStatics(WrappedComponent, TargetComponent);
 
     return TargetComponent;
 };
@@ -74,6 +83,9 @@ const withTextAreaDefaultPlaceholder = (WrappedComponent) => withLocale(({placeh
 });
 
 const withSelectDefaultPlaceholder = (WrappedComponent) => {
+    if (WrappedComponent == null) {
+        return WrappedComponent;
+    }
     const TargetComponent = withLocale(forwardRef(({placeholder, label, ...props}, ref) => {
         const {formatMessage} = useIntl();
         return <WrappedComponent
@@ -84,13 +96,7 @@ const withSelectDefaultPlaceholder = (WrappedComponent) => {
         />;
     }));
 
-    Object.keys(WrappedComponent)
-        .filter((key) => {
-            return ["$$typeof", "render", "field"].indexOf(key) === -1;
-        })
-        .forEach((key) => {
-            TargetComponent[key] = WrappedComponent[key];
-        });
+    copyComponentStatics(WrappedComponent, TargetComponent);
 
     return TargetComponent;
 };
@@ -125,7 +131,9 @@ export {
 };
 export const InputUpperCase = withInputDefaultPlaceholder(InputUpperCaseField);
 export const Input = withInputDefaultPlaceholder(ReactInput);
-Input.Password = withInputDefaultPlaceholder(ReactInput.Password);
+if (ReactInput?.Password) {
+    Input.Password = withInputDefaultPlaceholder(ReactInput.Password);
+}
 
 export const TextArea = withTextAreaDefaultPlaceholder(ReactTextArea);
 
@@ -137,15 +145,23 @@ export const TreeSelect = withSelectDefaultPlaceholder(ReactTreeSelect);
 
 export const TimePicker = withSelectDefaultPlaceholder(ReactTimePicker);
 
-TimePicker.RangePicker = withSelectDefaultPlaceholder(ReactTimePicker.RangePicker);
+if (ReactTimePicker?.RangePicker) {
+    TimePicker.RangePicker = withSelectDefaultPlaceholder(ReactTimePicker.RangePicker);
+}
 
 export const DatePicker = withSelectDefaultPlaceholder(ReactDatePicker);
 
-DatePicker.MonthPicker = withSelectDefaultPlaceholder(ReactDatePicker.MonthPicker);
+if (ReactDatePicker?.MonthPicker) {
+    DatePicker.MonthPicker = withSelectDefaultPlaceholder(ReactDatePicker.MonthPicker);
+}
 
-DatePicker.RangePicker = withSelectDefaultPlaceholder(ReactDatePicker.RangePicker);
+if (ReactDatePicker?.RangePicker) {
+    DatePicker.RangePicker = withSelectDefaultPlaceholder(ReactDatePicker.RangePicker);
+}
 
-DatePicker.WeekPicker = withSelectDefaultPlaceholder(ReactDatePicker.WeekPicker);
+if (ReactDatePicker?.WeekPicker) {
+    DatePicker.WeekPicker = withSelectDefaultPlaceholder(ReactDatePicker.WeekPicker);
+}
 
 export const DatePickerToday = withLocale(({
                                     placeholder, label, soFarText, ...props

@@ -57,11 +57,13 @@ const createdField = (WrappedComponent) => {
     };
 
     Field.field = Field.Field = WrappedComponent;
-    Object.keys(WrappedComponent).forEach((key) => {
-        if (["$$typeof", "render", "displayName", "defaultProps"].indexOf(key) === -1) {
-            Field[key] = WrappedComponent[key];
-        }
-    });
+    if (WrappedComponent != null) {
+        Object.keys(WrappedComponent).forEach((key) => {
+            if (["$$typeof", "render", "displayName", "defaultProps"].indexOf(key) === -1) {
+                Field[key] = WrappedComponent[key];
+            }
+        });
+    }
     return Field;
 };
 

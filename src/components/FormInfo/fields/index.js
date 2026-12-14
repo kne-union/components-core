@@ -45,7 +45,22 @@ import classnames from "classnames";
 import withLocale from '../withLocale';
 import style from "../style.module.scss";
 
+const copyComponentStatics = (source, target, exclude = ["$$typeof", "render", "field"]) => {
+    if (source == null || target == null) {
+        return target;
+    }
+    Object.keys(source)
+        .filter((key) => exclude.indexOf(key) === -1)
+        .forEach((key) => {
+            target[key] = source[key];
+        });
+    return target;
+};
+
 const createWithFieldDecorator = (decoratorList) => (WrappedComponent) => {
+    if (WrappedComponent == null) {
+        return WrappedComponent;
+    }
     const TargetComponent = compose(...decoratorList)(({forwardedRef, label, placeholder, labelRender, ...props}) => {
         return (<WrappedComponent
             {...props}
@@ -72,13 +87,7 @@ const createWithFieldDecorator = (decoratorList) => (WrappedComponent) => {
     const ForwardComponent = forwardRef((props, ref) => {
         return <TargetComponent {...props} forwardedRef={ref}/>;
     });
-    Object.keys(WrappedComponent)
-        .filter((key) => {
-            return ["$$typeof", "render", "field"].indexOf(key) === -1;
-        })
-        .forEach((key) => {
-            ForwardComponent[key] = WrappedComponent[key];
-        });
+    copyComponentStatics(WrappedComponent, ForwardComponent);
 
     return ForwardComponent;
 };
@@ -149,18 +158,28 @@ const withLang = (WrappedComponent) => {
 const Input = createWithFieldDecorator([withLang, withInputDefaultPlaceholder])(ReactInput);
 
 const InputNumber = createWithFieldDecorator([withLang, withInputDefaultPlaceholder,])(ReactInputNumber);
-Input.Password = createWithFieldDecorator([withLang, withInputDefaultPlaceholder,])(ReactInput.Password);
+if (ReactInput?.Password) {
+    Input.Password = createWithFieldDecorator([withLang, withInputDefaultPlaceholder,])(ReactInput.Password);
+}
 
 const DatePicker = createWithFieldDecorator([withLang, withSelectDefaultPlaceholder,])(ReactDatePicker);
-DatePicker.MonthPicker = createWithFieldDecorator([withLang, withSelectDefaultPlaceholder,])(ReactDatePicker.MonthPicker);
+if (ReactDatePicker?.MonthPicker) {
+    DatePicker.MonthPicker = createWithFieldDecorator([withLang, withSelectDefaultPlaceholder,])(ReactDatePicker.MonthPicker);
+}
 
-DatePicker.RangePicker = createWithFieldDecorator([withLang, withSelectDefaultPlaceholder,])(ReactDatePicker.RangePicker);
+if (ReactDatePicker?.RangePicker) {
+    DatePicker.RangePicker = createWithFieldDecorator([withLang, withSelectDefaultPlaceholder,])(ReactDatePicker.RangePicker);
+}
 
-DatePicker.WeekPicker = createWithFieldDecorator([withLang, withSelectDefaultPlaceholder,])(ReactDatePicker.WeekPicker);
+if (ReactDatePicker?.WeekPicker) {
+    DatePicker.WeekPicker = createWithFieldDecorator([withLang, withSelectDefaultPlaceholder,])(ReactDatePicker.WeekPicker);
+}
 
 const TimePicker = createWithFieldDecorator([withLang, withSelectDefaultPlaceholder,])(ReactTimePicker);
 
-TimePicker.RangePicker = createWithFieldDecorator([withLang, withSelectDefaultPlaceholder,])(ReactTimePicker.RangePicker);
+if (ReactTimePicker?.RangePicker) {
+    TimePicker.RangePicker = createWithFieldDecorator([withLang, withSelectDefaultPlaceholder,])(ReactTimePicker.RangePicker);
+}
 
 const DatePickerToday = createWithFieldDecorator([withLang])(withLocale(({placeholder, label, soFarText, ...props}) => {
     const {formatMessage} = useIntl();
@@ -207,7 +226,11 @@ const fields = {
     InputUpperCase: createWithFieldDecorator([withLang, withInputDefaultPlaceholder,])(InputUpperCaseField),
     Select: createWithFieldDecorator([withLang, withSelectDefaultPlaceholder])(ReactSelect),
     TextArea: createWithFieldDecorator([withLang, withInputDefaultPlaceholder])(ReactTextArea),
-    TagInput: createWithFieldDecorator([withLang, withInputDefaultPlaceholder])(ReactTagInput),
+    ...(ReactTagInput
+        ? {
+            TagInput: createWithFieldDecorator([withLang, withInputDefaultPlaceholder])(ReactTagInput),
+        }
+        : {}),
     SuperSelect: createWithFieldDecorator([withLang, withSelectDefaultPlaceholder,])(SuperSelectField),
     SuperSelectTableList: createWithFieldDecorator([withLang, withSelectDefaultPlaceholder,])(SuperSelectTableListField),
     SuperSelectUser: createWithFieldDecorator([withLang, withSelectDefaultPlaceholder,])(SuperSelectUserField),
