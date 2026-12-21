@@ -5449,6 +5449,17 @@ const {close} = fileModal({id, filename, openDownload: true});
 
 **注意**：`id` 和 `url` 至少需要传入其中一个。
 
+#### FileType 组件
+
+文件类型图标组件（转出 `@kne/react-file` 的 `FileType`），会使用 `File@preset({ fileType })` 注册的扩展图标。其他组件库通过 `components-core:File@FileType` 使用，不要自行依赖 `@kne/react-file-type`。
+
+##### 组件属性
+
+| 属性名 | 说明 | 类型 | 必填 | 默认值 |
+|--------|------|------|------|--------|
+| type | 文件后缀名，不区分大小写 | string | 否 | unknow |
+| size | 图标大小 | number | 否 | 40 |
+
 # FileList
 
 ### 概述
