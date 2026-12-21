@@ -169,7 +169,7 @@ PDF 文件预览组件，基于 react-pdf 实现，支持缩放和旋转。
 | maxWidth | 最大显示宽度 | number | 否 | 1200 |
 | scale | 缩放比例（100 为原始大小） | number | 否 | 100 |
 | rotate | 旋转角度 | number | 否 | 0 |
-| pdfjsUrl | pdf.js CDN 地址 | string | 否 | https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.296 |
+| pdfjsUrl | pdf.js 字体与 cmaps 所在的 `pdfjs-dist` 包根目录（worker 由宿主打包） | string | 否 | https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.296 |
 | className | 自定义类名 | string | 否 | - |
 
 #### TextPreview 组件
